@@ -47,14 +47,3 @@ Sponza 모델: © 2010 Frank Meinl, Crytek (McGuire Computer Graphics Archive, C
 
 ## 루프
 <img width="960" height="843" alt="image" src="https://github.com/user-attachments/assets/8fc2c682-ef7c-4efc-bf6a-01cebc8e0c5a" />
-
-## 키워드
-- C++
-- 객체지향 프로그래밍
-- 게임 엔진
-- 3D 렌더링
-- 컴퓨터 그래픽스
-- Direct3D 11
-- HLSL
-- Assimp
-- 그림자/노멀 매핑

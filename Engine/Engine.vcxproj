@@ -59,6 +59,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(ProjectDir);</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -78,6 +79,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(ProjectDir);</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -88,13 +90,22 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Core\App.cpp" />
+    <ClCompile Include="Core\EngineLoop.cpp" />
     <ClCompile Include="Main.cpp" />
-    <ClCompile Include="Platform\WindowsWindow.cpp" />
-    <ClCompile Include="Platform\WindowsApplication.cpp" />
+    <ClCompile Include="Core\PlatformTime.cpp" />
+    <ClCompile Include="Platform\Window.cpp" />
+    <ClCompile Include="Platform\Application.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Platform\WindowsWindow.h" />
-    <ClInclude Include="Platform\WindowsApplication.h" />
+    <ClInclude Include="Core\App.h" />
+    <ClInclude Include="Core\EngineLoop.h" />
+    <ClInclude Include="Core\EngineSettings.h" />
+    <ClInclude Include="Core\PlatformTime.h" />
+    <ClInclude Include="Platform\ApplicationMessageHandler.h" />
+    <ClInclude Include="Platform\Window.h" />
+    <ClInclude Include="Platform\Application.h" />
+    <ClInclude Include="Platform\WindowDefinition.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

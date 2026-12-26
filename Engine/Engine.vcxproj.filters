@@ -2,11 +2,20 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="Main.cpp" />
-    <ClCompile Include="Platform\WindowsWindow.cpp" />
-    <ClCompile Include="Platform\WindowsApplication.cpp" />
+    <ClCompile Include="Platform\Window.cpp" />
+    <ClCompile Include="Platform\Application.cpp" />
+    <ClCompile Include="Core\EngineLoop.cpp" />
+    <ClCompile Include="Core\PlatformTime.cpp" />
+    <ClCompile Include="Core\App.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Platform\WindowsWindow.h" />
-    <ClInclude Include="Platform\WindowsApplication.h" />
+    <ClInclude Include="Platform\Window.h" />
+    <ClInclude Include="Platform\Application.h" />
+    <ClInclude Include="Core\EngineLoop.h" />
+    <ClInclude Include="Platform\ApplicationMessageHandler.h" />
+    <ClInclude Include="Core\PlatformTime.h" />
+    <ClInclude Include="Core\App.h" />
+    <ClInclude Include="Core\EngineSettings.h" />
+    <ClInclude Include="Platform\WindowDefinition.h" />
   </ItemGroup>
 </Project>

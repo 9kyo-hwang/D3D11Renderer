@@ -1,18 +1,23 @@
-﻿#include "WindowsWindow.h"
+﻿#include "Window.h"
 
-const wchar_t WindowsWindow::AppWindowClass[] = L"CraftWindowClass";
+#include <stdexcept>
+#include <cassert>
 
-WindowsWindow::WindowsWindow()
+const wchar_t Window::AppWindowClass[] = L"CraftWindowClass";
+
+Window::Window()
 {
     
 }
 
-WindowsWindow::~WindowsWindow()
+Window::~Window()
 {
-
+    assert(_hwnd == nullptr);
 }
 
-void WindowsWindow::Initialize(WindowsApplication* const application, const WindowDefinition& definition, const HINSTANCE hInstance)
+// UE에서는 Application에서 전역 WindowsApplication 포인터를 활용: 여러 Window랑 플랫폼 이벤트 관리 차원에서 편한 구조
+// 여기서는 GWLP_USERDATA에 Application 포인터를 넘겨 App 1 : Window N 관리 구조(모든 HWND이 동일한 App 포인터)
+void Window::Initialize(Application* const application, const WindowDefinition& definition, const HINSTANCE hInstance)
 {
     _owningApplication = application;
     _definition = definition;
@@ -43,7 +48,7 @@ void WindowsWindow::Initialize(WindowsApplication* const application, const Wind
         nullptr,
         nullptr,
         hInstance,
-        nullptr
+        application
     );
 
     if (nullptr == _hwnd)
@@ -54,7 +59,27 @@ void WindowsWindow::Initialize(WindowsApplication* const application, const Wind
     }
 }
 
-void WindowsWindow::Show()
+void Window::Destroy()
+{
+    if (!_hwnd)
+    {
+        return;
+    }
+    
+    if (!::DestroyWindow(_hwnd))
+    {
+        throw std::runtime_error("DestroyWindow Failed.");
+    }
+
+    _hwnd = nullptr;
+}
+
+void Window::Show()
 {
     ::ShowWindow(_hwnd, SW_SHOW);
+}
+
+void Window::Hide()
+{
+    ::ShowWindow(_hwnd, SW_HIDE);
 }

@@ -3,6 +3,7 @@
 #include <memory>
 #include <cassert>
 
+#include <Core/Core.h>
 #include <Core/Noncopyable.h>
 
 /**
@@ -12,18 +13,15 @@
 
 class Level;
 
-class Engine : private Noncopyable
+class ENGINE_API Engine 
+    : private Noncopyable
 {
 public:
     Engine() = default;
 
     // UE에선 GEngine 변수로 전역 접근 경로 제공
     // EngineLoop이 Engine을 값 타입으로 유일 소유 -> 전역 접근을 위한 포인터만 정적으로 제공
-    static Engine& Get()
-    {
-        assert(_instance != nullptr);
-        return *_instance;
-    }
+    static Engine& Get();
 
 public:
     void Init();
@@ -40,7 +38,7 @@ private:
     void ProcessLevelTransition();
 
 private:
-    inline static Engine* _instance = nullptr;
+    static Engine* _instance;
 
     std::shared_ptr<Level> _currentLevel;
     std::shared_ptr<Level> _pendingLevel;

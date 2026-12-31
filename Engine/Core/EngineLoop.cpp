@@ -4,6 +4,9 @@
 
 #include <iostream>
 
+EngineLoop::EngineLoop() = default;
+EngineLoop::~EngineLoop() = default;
+
 void EngineLoop::Init(const EngineSettings& settings)
 {
     PlatformTime::InitTiming();

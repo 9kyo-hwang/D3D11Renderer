@@ -2,6 +2,14 @@
 
 #include "Level.h"
 
+Engine* Engine::_instance = nullptr;
+
+Engine& Engine::Get()
+{
+    assert(_instance != nullptr);
+    return *_instance;
+}
+
 void Engine::Init()
 {
     assert(_instance == nullptr);

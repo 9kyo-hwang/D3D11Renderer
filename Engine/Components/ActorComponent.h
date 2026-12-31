@@ -3,10 +3,12 @@
 #include <memory>
 
 #include <Core/Noncopyable.h>
+#include <Core/Core.h>
 
 class Actor;
 
-class ActorComponent : private Noncopyable
+class ENGINE_API ActorComponent 
+    : private Noncopyable
 {
     friend class Actor;
 

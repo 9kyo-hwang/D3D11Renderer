@@ -6,9 +6,10 @@
 #include <utility>
 
 #include <Core/Noncopyable.h>
+#include <Core/Core.h>
 #include <GameFramework/Actor.h>
 
-class Level 
+class ENGINE_API Level 
     : private Noncopyable
     , public std::enable_shared_from_this<Level>
 {

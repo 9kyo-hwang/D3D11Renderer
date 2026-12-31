@@ -24,10 +24,8 @@ int LaunchWindowsStartup()
 
 void LaunchWindowsShutdown()
 {
-    
-}
 
-// TODO: Launch 함수에서 throw 던지는 걸 받아서 exception handling하는 코드 추가
+}
 
 #if _DEBUG
 int main(int argc, char* argv[])
@@ -39,9 +37,9 @@ int main(int argc, char* argv[])
 #else
 #include <Windows.h>
 int CALLBACK WinMain(
-    _In_ HINSTANCE hInstance, 
-    _In_opt_ HINSTANCE hPrevInstance, 
-    _In_ LPSTR lpCmdLine, 
+    _In_ HINSTANCE hInstance,
+    _In_opt_ HINSTANCE hPrevInstance,
+    _In_ LPSTR lpCmdLine,
     _In_ int nShowCmd)
 {
     int Result = LaunchWindowsStartup();
@@ -49,4 +47,3 @@ int CALLBACK WinMain(
     return Result;
 }
 #endif
-

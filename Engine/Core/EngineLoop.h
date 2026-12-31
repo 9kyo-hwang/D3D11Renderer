@@ -4,15 +4,19 @@
 #include <Platform/Application.h>
 
 #include <Core/Noncopyable.h>
+#include <Core/Core.h>
 #include <Runtime/Engine.h>
 
 #include "EngineSettings.h"
 
-class EngineLoop 
+class ENGINE_API EngineLoop 
     : private Noncopyable   // private 상속 -> 외부에서 암시적 변환 차단
     , public IApplicationMessageHandler
 {
 public:
+    EngineLoop();
+    ~EngineLoop() override;
+
     void Init(const EngineSettings& settings);
     void Tick();
     void Exit();

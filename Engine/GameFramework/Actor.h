@@ -7,11 +7,12 @@
 #include <type_traits>
 
 #include <Core/Noncopyable.h>
+#include <Core/Core.h>
 #include <Components/ActorComponent.h>
 
 class Level;
 
-class Actor 
+class ENGINE_API Actor 
     : private Noncopyable
     , public std::enable_shared_from_this<Actor>
 {

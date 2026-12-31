@@ -7,6 +7,10 @@
     <ClCompile Include="Core\EngineLoop.cpp" />
     <ClCompile Include="Core\PlatformTime.cpp" />
     <ClCompile Include="Core\App.cpp" />
+    <ClCompile Include="Runtime\Engine.cpp" />
+    <ClCompile Include="Runtime\Level.cpp" />
+    <ClCompile Include="GameFramework\Actor.cpp" />
+    <ClCompile Include="Components\ActorComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Platform\Window.h" />
@@ -17,5 +21,10 @@
     <ClInclude Include="Core\App.h" />
     <ClInclude Include="Core\EngineSettings.h" />
     <ClInclude Include="Platform\WindowDefinition.h" />
+    <ClInclude Include="Runtime\Engine.h" />
+    <ClInclude Include="Runtime\Level.h" />
+    <ClInclude Include="GameFramework\Actor.h" />
+    <ClInclude Include="Components\ActorComponent.h" />
+    <ClInclude Include="Core\Noncopyable.h" />
   </ItemGroup>
 </Project>

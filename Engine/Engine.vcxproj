@@ -90,18 +90,27 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Components\ActorComponent.cpp" />
+    <ClCompile Include="GameFramework\Actor.cpp" />
     <ClCompile Include="Core\App.cpp" />
     <ClCompile Include="Core\EngineLoop.cpp" />
+    <ClCompile Include="Runtime\Level.cpp" />
+    <ClCompile Include="Runtime\Engine.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Core\PlatformTime.cpp" />
     <ClCompile Include="Platform\Window.cpp" />
     <ClCompile Include="Platform\Application.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Components\ActorComponent.h" />
+    <ClInclude Include="Core\Noncopyable.h" />
+    <ClInclude Include="GameFramework\Actor.h" />
     <ClInclude Include="Core\App.h" />
     <ClInclude Include="Core\EngineLoop.h" />
     <ClInclude Include="Core\EngineSettings.h" />
     <ClInclude Include="Core\PlatformTime.h" />
+    <ClInclude Include="Runtime\Level.h" />
+    <ClInclude Include="Runtime\Engine.h" />
     <ClInclude Include="Platform\ApplicationMessageHandler.h" />
     <ClInclude Include="Platform\Window.h" />
     <ClInclude Include="Platform\Application.h" />

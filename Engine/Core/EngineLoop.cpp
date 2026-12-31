@@ -18,6 +18,9 @@ void EngineLoop::Init(const EngineSettings& settings)
 
     _application.GetWindow().Show();
 
+    // Engine 초기화
+    _engine.Init();
+
     const double currentTime = PlatformTime::Seconds();
 
     App::SetCurrentTime(currentTime);
@@ -42,24 +45,33 @@ void EngineLoop::Tick()
         return;
     }
 
-    const double deltaTime = App::GetDeltaTime();
+    _engine.Tick(App::GetDeltaTime());
 
     // Update(DeltaTime);
     // Render();
-
-    std::cout
-        << "Engine Tick. DeltaTime: " << deltaTime
-        << " | FPS: " << (1.0 / deltaTime)
-        << "\n";
 }
 
 void EngineLoop::Exit()
 {
+    _engine.Shutdown();
+
     // TODO: Renderer 종료
     
     _application.DestroyWindow();
 
     std::cout << "Engine Exit\n";
+}
+
+bool EngineLoop::OnKeyDown(const int32_t keyCode, const uint32_t characterCode, const bool isRepeat)
+{
+    // 지금은 다이렉트로 ESC 키 처리. 추후 Input 객체 추가되면 게임이나 UI가 입력을 먼저 쓰도록 수정
+    if (keyCode == VK_ESCAPE)
+    {
+        RequestExit();
+        return true;
+    }
+
+    return false;
 }
 
 void EngineLoop::OnWindowClose()

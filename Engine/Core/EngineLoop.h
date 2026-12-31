@@ -3,9 +3,14 @@
 #include <Platform/ApplicationMessageHandler.h>
 #include <Platform/Application.h>
 
+#include <Core/Noncopyable.h>
+#include <Runtime/Engine.h>
+
 #include "EngineSettings.h"
 
-class EngineLoop : public IApplicationMessageHandler
+class EngineLoop 
+    : private Noncopyable   // private 상속 -> 외부에서 암시적 변환 차단
+    , public IApplicationMessageHandler
 {
 public:
     void Init(const EngineSettings& settings);
@@ -17,11 +22,10 @@ public:
 
 private:
     //~Begin IApplicationMessageHandler
+    bool OnKeyDown(const int32_t keyCode, const uint32_t characterCode, const bool isRepeat) override;
     void OnWindowClose() override;
-
     //~End IApplicationMessageHandler
 
-private:
     // UE에선 UEngine이 처리하나, 여기서는 별도 Engine 객체가 없어 Loop이 함께 처리
     void UpdateTimeAndHandleMaxTickRate();
     
@@ -37,5 +41,6 @@ private:
     double _minFrameTime = 0.0;
     
     Application _application;
+    Engine _engine;
 };
 

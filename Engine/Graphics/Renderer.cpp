@@ -19,6 +19,7 @@ void Renderer::Resize(UINT width, UINT height)
 // 렌더링 과정이 길어지면 BeginScene() - DrawScene() - EndScene()으로 분할
 void Renderer::Draw()
 {
+    // 강의의 BeginScene: 화면에 그릴 준비(렌더 타겟 지정 및 뷰 클리어)
     ID3D11DeviceContext* context = _device.GetContext();
     ID3D11RenderTargetView* target = _viewport.GetRenderTarget();
     const D3D11_VIEWPORT& rasterViewport = _viewport.GetRasterViewport();
@@ -33,5 +34,6 @@ void Renderer::Draw()
 
     // 다음 실습에서 정점 버퍼와 셰이더를 바인딩하고 Draw(3, 0)을 호출할 자리.
 
+    // 강의의 EndScene: 렌더링 결과 표시(버퍼 교환)
     _viewport.Present(_vsync);
 }

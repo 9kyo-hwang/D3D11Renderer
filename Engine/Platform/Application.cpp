@@ -36,7 +36,7 @@ void Application::InitializeWindow(const WindowDefinition& definition)
     _window.Initialize(this, definition, _instanceHandle);
 }
 
-void Application::DestroyWindow()
+void Application::DestroyWindow() noexcept
 {
     _window.Destroy();
 }

@@ -26,7 +26,7 @@ public:
 public:
     void Init();
     void Tick(double deltaTime);
-    void Shutdown();
+    void Shutdown() noexcept;
 
     // 실행 중인 레벨이 교체되는 걸 방지하기 위해 "전환 요청" 기록
     // UE는 UGameplayStatics::OpenLevel(WorldContextObject, LevelName) 형태

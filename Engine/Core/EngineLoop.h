@@ -23,7 +23,7 @@ public:
 
     void Init(const EngineSettings& settings);
     void Tick();
-    void Exit();
+    void Exit() noexcept;
 
     bool IsExitRequested() const { return _exitRequested; }
     void RequestExit() { _exitRequested = true; }   // 각종 창 닫기 경로는 이쪽으로

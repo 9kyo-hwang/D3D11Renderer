@@ -20,7 +20,7 @@ public:
     const WindowDefinition& GetDefinition() const { return _definition; }
 
     void Initialize(Application* const application, const WindowDefinition& definition, const HINSTANCE hInstance);
-    void Destroy();
+    void Destroy() noexcept;
     void Show();
     void Hide();
 

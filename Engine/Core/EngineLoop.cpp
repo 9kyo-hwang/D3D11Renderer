@@ -69,12 +69,12 @@ void EngineLoop::Tick()
     _renderer->Draw();
 }
 
-void EngineLoop::Exit()
+void EngineLoop::Exit() noexcept
 {
     _engine.Shutdown();
 
     _renderer.reset();
-    
+
     _application.DestroyWindow();
 
     std::cout << "Engine Exit\n";

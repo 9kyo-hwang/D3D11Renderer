@@ -8,31 +8,29 @@
 
 // 전역으로 두고 싶다면, 초기화 시점 문제를 해결해야 함(Application을 값 타입으로 들고 있기 때문)
 // UE에선 팩토리 패턴으로 컨트롤
-
-// EngineLoop 생성 및 종료 과정의 예외 처리를 위해 별도 함수 분리
 int GuardedMain()
 {
     EngineSettings settings;
     EngineLoop engineLoop;
 
-    try
+    struct EngineLoopCleanupGuard
     {
-        engineLoop.Init(settings);
-
-        Engine::Get().OpenLevel(std::make_shared<TestLevel>());
-
-        while (!engineLoop.IsExitRequested())
+        EngineLoop& loop;
+        ~EngineLoopCleanupGuard() noexcept
         {
-            engineLoop.Tick();
+            loop.Exit();
         }
-    }
-    catch (...)
+    } cleanupGuard{ engineLoop };
+
+    engineLoop.Init(settings);
+
+    Engine::Get().OpenLevel(std::make_shared<TestLevel>());
+
+    while (!engineLoop.IsExitRequested())
     {
-        engineLoop.Exit();
-        throw;
+        engineLoop.Tick();
     }
 
-    engineLoop.Exit();
     return 0;
 }
 

@@ -59,16 +59,18 @@ void Window::Initialize(Application* const application, const WindowDefinition& 
     }
 }
 
-void Window::Destroy()
+void Window::Destroy() noexcept
 {
     if (!_hwnd)
     {
         return;
     }
-    
+
     if (!::DestroyWindow(_hwnd))
     {
-        throw std::runtime_error("DestroyWindow Failed.");
+        const DWORD error = ::GetLastError();
+        std::fprintf(stderr, "DestroyWindow failed (%lu)\n", error);
+        std::terminate();
     }
 
     _hwnd = nullptr;

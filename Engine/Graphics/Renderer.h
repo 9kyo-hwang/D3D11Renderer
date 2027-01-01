@@ -20,8 +20,8 @@ private:
     // 멤버 선언 순서대로 생성하고 역순으로 파괴(C++ 멤버 쵝화 및 소멸 순서에 의해)
     // 이렇게 돼야 Viewport에서 D3D11Device를 참조로 들고 있어도 안전
 
-    D3D11Device _device;
-    D3D11Viewport _viewport;
+    D3D11Device _device;        // 생성자에서 Device, DeviceContext 생성
+    D3D11Viewport _viewport;    // 생성자에서 SwapChain 및 백버퍼 렌더 타겟 + 뷰포트 생성
     bool _vsync;
 };
 

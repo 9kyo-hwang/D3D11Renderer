@@ -23,7 +23,7 @@ public:
     void SetMessageHandler(IApplicationMessageHandler& messageHandler) { _messageHandler = &messageHandler; }
     bool PumpMessages();
     void InitializeWindow(const WindowDefinition& definition);
-    void DestroyWindow();
+    void DestroyWindow() noexcept;
 
     Window& GetWindow() { return _window; }
 

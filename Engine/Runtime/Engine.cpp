@@ -38,7 +38,7 @@ void Engine::Tick(double deltaTime)
     _currentLevel->DispatchDraw();
 }
 
-void Engine::Shutdown()
+void Engine::Shutdown() noexcept
 {
     if (_currentLevel)
     {

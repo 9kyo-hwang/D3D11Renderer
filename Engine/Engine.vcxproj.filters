@@ -10,6 +10,9 @@
     <ClCompile Include="Runtime\Level.cpp" />
     <ClCompile Include="GameFramework\Actor.cpp" />
     <ClCompile Include="Components\ActorComponent.cpp" />
+    <ClCompile Include="Graphics\D3D11\D3D11Device.cpp" />
+    <ClCompile Include="Graphics\D3D11\D3D11Viewport.cpp" />
+    <ClCompile Include="Graphics\Renderer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Platform\Window.h" />
@@ -26,5 +29,9 @@
     <ClInclude Include="Components\ActorComponent.h" />
     <ClInclude Include="Core\Noncopyable.h" />
     <ClInclude Include="Core\Core.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11Device.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11Util.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11Viewport.h" />
+    <ClInclude Include="Graphics\Renderer.h" />
   </ItemGroup>
 </Project>

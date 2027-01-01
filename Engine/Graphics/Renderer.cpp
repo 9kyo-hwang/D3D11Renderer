@@ -1,0 +1,37 @@
+﻿#include "Renderer.h"
+
+Renderer::Renderer(HWND hwnd, bool vsync)
+    : _viewport(_device, hwnd)
+    , _vsync(vsync)
+{
+}
+
+Renderer::~Renderer()
+{
+    _device.GetContext()->ClearState();
+}
+
+void Renderer::Resize(UINT width, UINT height)
+{
+    _viewport.Resize(width, height);
+}
+
+// 렌더링 과정이 길어지면 BeginScene() - DrawScene() - EndScene()으로 분할
+void Renderer::Draw()
+{
+    ID3D11DeviceContext* context = _device.GetContext();
+    ID3D11RenderTargetView* target = _viewport.GetRenderTarget();
+    const D3D11_VIEWPORT& rasterViewport = _viewport.GetRasterViewport();
+
+    // FlipModel의 경우 Present 후 BackBuffer 바인딩이 해제될 수 있어
+    // 다음 프레임에 렌더 타겟을 다시 바인딩해줘야 함
+    context->OMSetRenderTargets(1, &target, nullptr);
+    context->RSSetViewports(1, &rasterViewport);
+
+    constexpr float clearColor[] = { 0.03f, 0.15f, 0.32f, 1.0f };
+    context->ClearRenderTargetView(target, clearColor);
+
+    // 다음 실습에서 정점 버퍼와 셰이더를 바인딩하고 Draw(3, 0)을 호출할 자리.
+
+    _viewport.Present(_vsync);
+}

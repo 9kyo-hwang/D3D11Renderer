@@ -2,6 +2,7 @@
 #include "PlatformTime.h"
 #include "App.h"
 
+#include <Graphics/Renderer.h>
 #include <iostream>
 
 EngineLoop::EngineLoop() = default;
@@ -17,7 +18,7 @@ void EngineLoop::Init(const EngineSettings& settings)
     _application.SetMessageHandler(*this);
     _application.InitializeWindow(settings.windowDefinition);
 
-    // TODO: 추후 Renderer 초기화
+    _renderer = std::make_unique<Renderer>(_application.GetWindow().GetHWnd(), settings.vsync);
 
     _application.GetWindow().Show();
 
@@ -50,15 +51,29 @@ void EngineLoop::Tick()
 
     _engine.Tick(App::GetDeltaTime());
 
-    // Update(DeltaTime);
-    // Render();
+    if (_minimized)
+    {
+        return;
+    }
+
+    if (_pendingWidth && _pendingHeight)
+    {
+        const uint32_t width = _pendingWidth;
+        const uint32_t height = _pendingHeight;
+
+        _pendingWidth = _pendingHeight = 0;
+
+        _renderer->Resize(width, height);
+    }
+
+    _renderer->Draw();
 }
 
 void EngineLoop::Exit()
 {
     _engine.Shutdown();
 
-    // TODO: Renderer 종료
+    _renderer.reset();
     
     _application.DestroyWindow();
 
@@ -80,6 +95,17 @@ bool EngineLoop::OnKeyDown(const int32_t keyCode, const uint32_t characterCode, 
 void EngineLoop::OnWindowClose()
 {
     RequestExit();
+}
+
+bool EngineLoop::OnSizeChanged(const int32_t width, const int32_t height, bool wasMinimized)
+{
+    // 창 생성 중에도 호출될 수 있다. 여기서는 요청만 기록한다.
+    _minimized = wasMinimized || width <= 0 || height <= 0;
+
+    _pendingWidth = _minimized ? 0u : static_cast<uint32_t>(width);
+    _pendingHeight = _minimized ? 0u : static_cast<uint32_t>(height);
+    
+    return true;
 }
 
 void EngineLoop::UpdateTimeAndHandleMaxTickRate()

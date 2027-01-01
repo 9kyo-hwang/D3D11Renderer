@@ -9,6 +9,10 @@
 
 #include "EngineSettings.h"
 
+#include <memory>
+
+class Renderer;
+
 class ENGINE_API EngineLoop 
     : private Noncopyable   // private 상속 -> 외부에서 암시적 변환 차단
     , public IApplicationMessageHandler
@@ -28,6 +32,7 @@ private:
     //~Begin IApplicationMessageHandler
     bool OnKeyDown(const int32_t keyCode, const uint32_t characterCode, const bool isRepeat) override;
     void OnWindowClose() override;
+    bool OnSizeChanged(const int32_t width, const int32_t height, bool wasMinimized) override;
     //~End IApplicationMessageHandler
 
     // UE에선 UEngine이 처리하나, 여기서는 별도 Engine 객체가 없어 Loop이 함께 처리
@@ -45,6 +50,11 @@ private:
     double _minFrameTime = 0.0;
     
     Application _application;
+    std::unique_ptr<Renderer> _renderer;    // HWND가 생성된 이후에 만들어야 해서 UniquePtr
     Engine _engine;
+
+    bool _minimized = false;
+    uint32_t _pendingWidth = 0;
+    uint32_t _pendingHeight = 0;
 };
 

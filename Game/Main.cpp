@@ -1,34 +1,82 @@
 ﻿#include <Core/EngineLoop.h>
 #include <Core/EngineSettings.h>
 
+#include <comdef.h>
+#include <format>
+
 #include "TestLevel.h"
 
 // 전역으로 두고 싶다면, 초기화 시점 문제를 해결해야 함(Application을 값 타입으로 들고 있기 때문)
 // UE에선 팩토리 패턴으로 컨트롤
 
-int LaunchWindowsStartup()
+// EngineLoop 생성 및 종료 과정의 예외 처리를 위해 별도 함수 분리
+int GuardedMain()
 {
     EngineSettings settings;
-
     EngineLoop engineLoop;
 
-    engineLoop.Init(settings);
-
-    Engine::Get().OpenLevel(std::make_shared<TestLevel>());
-
-    while (!engineLoop.IsExitRequested())
+    try
     {
-        engineLoop.Tick();
+        engineLoop.Init(settings);
+
+        Engine::Get().OpenLevel(std::make_shared<TestLevel>());
+
+        while (!engineLoop.IsExitRequested())
+        {
+            engineLoop.Tick();
+        }
+    }
+    catch (...)
+    {
+        engineLoop.Exit();
+        throw;
     }
 
     engineLoop.Exit();
+    return 0;
+}
+
+int LaunchWindowsStartup()
+{
+    try
+    {
+        return GuardedMain();
+    }
+    catch (const _com_error& e)
+    {
+        const std::wstring message = std::format(
+            L"HRESULT: 0x{:08X}\n{}",
+            static_cast<unsigned long>(e.Error()),
+            e.ErrorMessage()
+        );
+
+        ::MessageBox(
+            nullptr,
+            message.c_str(),
+            L"COM Error",
+            MB_OK | MB_ICONERROR
+        );
+
+        return 1;
+    }
+    catch (const std::exception& e)
+    {
+        ::MessageBoxA(
+            nullptr,
+            e.what(),
+            "Engine Error",
+            MB_OK | MB_ICONERROR
+        );
+
+        return 1;;
+    }
 
     return 0;
 }
 
 void LaunchWindowsShutdown()
 {
-
+    // TODO: 로그, 설정, 플랫폼 환경 등 최종 정리
 }
 
 #if _DEBUG

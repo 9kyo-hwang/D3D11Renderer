@@ -64,6 +64,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -84,6 +85,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -91,9 +93,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Components\ActorComponent.cpp" />
+    <ClCompile Include="Graphics\D3D11\D3D11Viewport.cpp" />
+    <ClCompile Include="Graphics\D3D11\D3D11Device.cpp" />
     <ClCompile Include="GameFramework\Actor.cpp" />
     <ClCompile Include="Core\App.cpp" />
     <ClCompile Include="Core\EngineLoop.cpp" />
+    <ClCompile Include="Graphics\Renderer.cpp" />
     <ClCompile Include="Runtime\Level.cpp" />
     <ClCompile Include="Runtime\Engine.cpp" />
     <ClCompile Include="Core\PlatformTime.cpp" />
@@ -104,11 +109,15 @@
     <ClInclude Include="Components\ActorComponent.h" />
     <ClInclude Include="Core\Core.h" />
     <ClInclude Include="Core\Noncopyable.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11Viewport.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11Device.h" />
     <ClInclude Include="GameFramework\Actor.h" />
     <ClInclude Include="Core\App.h" />
     <ClInclude Include="Core\EngineLoop.h" />
     <ClInclude Include="Core\EngineSettings.h" />
     <ClInclude Include="Core\PlatformTime.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11Util.h" />
+    <ClInclude Include="Graphics\Renderer.h" />
     <ClInclude Include="Runtime\Level.h" />
     <ClInclude Include="Runtime\Engine.h" />
     <ClInclude Include="Platform\ApplicationMessageHandler.h" />

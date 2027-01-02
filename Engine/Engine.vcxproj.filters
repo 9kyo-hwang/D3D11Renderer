@@ -39,4 +39,8 @@
     <ClInclude Include="Graphics\D3D11\D3D11Buffer.h" />
     <ClInclude Include="Graphics\StaticMeshResources.h" />
   </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Shaders\DefaultVS.hlsl" />
+    <FxCompile Include="Shaders\DefaultPS.hlsl" />
+  </ItemGroup>
 </Project>

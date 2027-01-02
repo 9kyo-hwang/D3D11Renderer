@@ -93,6 +93,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Components\ActorComponent.cpp" />
+    <ClCompile Include="Graphics\D3D11\D3D11Buffer.cpp" />
     <ClCompile Include="Graphics\D3D11\D3D11Viewport.cpp" />
     <ClCompile Include="Graphics\D3D11\D3D11Device.cpp" />
     <ClCompile Include="GameFramework\Actor.cpp" />
@@ -104,11 +105,13 @@
     <ClCompile Include="Core\PlatformTime.cpp" />
     <ClCompile Include="Platform\Window.cpp" />
     <ClCompile Include="Platform\Application.cpp" />
+    <ClCompile Include="Graphics\StaticMeshResources.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Components\ActorComponent.h" />
     <ClInclude Include="Core\Core.h" />
     <ClInclude Include="Core\Noncopyable.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11Buffer.h" />
     <ClInclude Include="Graphics\D3D11\D3D11Viewport.h" />
     <ClInclude Include="Graphics\D3D11\D3D11Device.h" />
     <ClInclude Include="GameFramework\Actor.h" />
@@ -118,12 +121,14 @@
     <ClInclude Include="Core\PlatformTime.h" />
     <ClInclude Include="Graphics\D3D11\D3D11Util.h" />
     <ClInclude Include="Graphics\Renderer.h" />
+    <ClInclude Include="Graphics\VertexDeclaration.h" />
     <ClInclude Include="Runtime\Level.h" />
     <ClInclude Include="Runtime\Engine.h" />
     <ClInclude Include="Platform\ApplicationMessageHandler.h" />
     <ClInclude Include="Platform\Window.h" />
     <ClInclude Include="Platform\Application.h" />
     <ClInclude Include="Platform\WindowDefinition.h" />
+    <ClInclude Include="Graphics\StaticMeshResources.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

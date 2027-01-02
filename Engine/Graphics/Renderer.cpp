@@ -1,7 +1,23 @@
 ﻿#include "Renderer.h"
 
+namespace
+{
+    constexpr Vertex TriangleVertices[] =
+    {
+        { 0.0f,  0.5f, 0.0f },
+        { 0.5f, -0.5f, 0.0f },
+        { -0.5f, -0.5f, 0.0f }
+    };
+
+    constexpr uint32_t TriangleIndices[] =
+    {
+        0, 1, 2
+    };
+}
+
 Renderer::Renderer(HWND hwnd, bool vsync)
     : _viewport(_device, hwnd)
+    , _triangle(_device, TriangleVertices, TriangleIndices)
     , _vsync(vsync)
 {
 }

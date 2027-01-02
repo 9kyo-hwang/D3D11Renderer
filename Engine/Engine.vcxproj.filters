@@ -13,6 +13,8 @@
     <ClCompile Include="Graphics\D3D11\D3D11Device.cpp" />
     <ClCompile Include="Graphics\D3D11\D3D11Viewport.cpp" />
     <ClCompile Include="Graphics\Renderer.cpp" />
+    <ClCompile Include="Graphics\D3D11\D3D11Buffer.cpp" />
+    <ClCompile Include="Graphics\StaticMeshResources.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Platform\Window.h" />
@@ -33,5 +35,8 @@
     <ClInclude Include="Graphics\D3D11\D3D11Util.h" />
     <ClInclude Include="Graphics\D3D11\D3D11Viewport.h" />
     <ClInclude Include="Graphics\Renderer.h" />
+    <ClInclude Include="Graphics\VertexDeclaration.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11Buffer.h" />
+    <ClInclude Include="Graphics\StaticMeshResources.h" />
   </ItemGroup>
 </Project>

@@ -5,6 +5,8 @@
 #include "D3D11/D3D11Device.h"
 #include "D3D11/D3D11Viewport.h"
 
+#include "StaticMeshResources.h"
+
 // 한 프레임의 렌더링 순서 결정: UE Renderer 모듈
 class Renderer final
     : private Noncopyable
@@ -22,6 +24,8 @@ private:
 
     D3D11Device _device;        // 생성자에서 Device, DeviceContext 생성
     D3D11Viewport _viewport;    // 생성자에서 SwapChain 및 백버퍼 렌더 타겟 + 뷰포트 생성
+
+    StaticMeshRenderData _triangle; // TEMP
+
     bool _vsync;
 };
-

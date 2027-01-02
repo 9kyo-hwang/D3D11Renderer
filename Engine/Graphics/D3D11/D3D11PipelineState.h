@@ -23,14 +23,15 @@ FD3D11BoundShaderState
  └── GeometryShader
 */
 
-// UE는 2종류의 파이프라인 객체가 있지만, 지금은 VS/PS/InputLayout/Topology 4개만 차용
+// UE의 Graphics Pipeline 설정 + D3D11 BoundShaderState 단순화.
+// 지금은 VS, PS, InputLayout, PrimitiveTopology만 관리
 class D3D11PipelineState final
     : private Noncopyable
 {
 public:
     explicit D3D11PipelineState(D3D11Device& device);
 
-    // Bind는 다음 커밋에서 추가
+    void Bind(ID3D11DeviceContext* context) const;
 
 private:
     ComPtr<ID3D11VertexShader> _vertexShader;

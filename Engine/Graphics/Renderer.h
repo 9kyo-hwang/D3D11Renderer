@@ -20,6 +20,11 @@ public:
     void Draw();
 
 private:
+    void BeginScene();
+    void DrawScene();
+    void EndScene();
+
+private:
     // 멤버 선언 순서대로 생성하고 역순으로 파괴(C++ 멤버 쵝화 및 소멸 순서에 의해)
     // 이렇게 돼야 Viewport에서 D3D11Device를 참조로 들고 있어도 안전
 

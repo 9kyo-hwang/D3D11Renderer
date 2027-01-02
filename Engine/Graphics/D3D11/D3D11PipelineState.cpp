@@ -33,7 +33,7 @@ namespace
         ComPtr<ID3DBlob> bytecode;
         ComPtr<ID3DBlob> errorMsgs;
 
-        // 지금은 D3DCompileFromFile()을 쓰지만 이후에 D3DReadFileToBlob()으로 cso 파일을 읽는 방식으로 변경될 예정ㅁ
+        // 지금은 D3DCompileFromFile()을 쓰지만 이후에 D3DReadFileToBlob()으로 cso 파일을 읽는 방식으로 변경될 예정
         const HRESULT result = ::D3DCompileFromFile(
             sourcePath.c_str(),
             nullptr,    // 한 HLSL 파일에서 여러 기능을 선택적으로 컴파일할 때, 기능 별로 전처리 매크로(USE_TEXTURE, ...)를 전달
@@ -49,6 +49,7 @@ namespace
         // _com_error 던지기 때문에 오류 메시지를 먼저 출력
         if (errorMsgs)
         {
+            // 추후 로깅 시스템을 도입할 때 셰이더 경로, Entry Point, Target, 컴파일러 진단 메시지를 함께 기록
             ::OutputDebugStringA(static_cast<const char*>(errorMsgs->GetBufferPointer()));
         }
 
@@ -114,4 +115,13 @@ D3D11PipelineState::D3D11PipelineState(D3D11Device& device)
         vsBytecode->GetBufferSize(),
         _inputLayout.GetAddressOf()
     ), L"CreateInputLayout");
+}
+
+void D3D11PipelineState::Bind(ID3D11DeviceContext* context) const
+{
+    context->IASetInputLayout(_inputLayout.Get());
+    context->IASetPrimitiveTopology(_primitiveTopology);
+
+    context->VSSetShader(_vertexShader.Get(), nullptr, 0);
+    context->PSSetShader(_pixelShader.Get(), nullptr, 0);
 }

@@ -18,6 +18,7 @@ namespace
 Renderer::Renderer(HWND hwnd, bool vsync)
     : _viewport(_device, hwnd)
     , _triangle(_device, TriangleVertices, TriangleIndices)
+    , _pipelineState(_device)
     , _vsync(vsync)
 {
 }

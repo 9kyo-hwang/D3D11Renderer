@@ -15,6 +15,8 @@
     <ClCompile Include="Graphics\Renderer.cpp" />
     <ClCompile Include="Graphics\D3D11\D3D11Buffer.cpp" />
     <ClCompile Include="Graphics\StaticMeshResources.cpp" />
+    <ClCompile Include="Platform\PlatformProcess.cpp" />
+    <ClCompile Include="Graphics\D3D11\D3D11PipelineState.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Platform\Window.h" />
@@ -38,6 +40,8 @@
     <ClInclude Include="Graphics\VertexDeclaration.h" />
     <ClInclude Include="Graphics\D3D11\D3D11Buffer.h" />
     <ClInclude Include="Graphics\StaticMeshResources.h" />
+    <ClInclude Include="Platform\PlatformProcess.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11PipelineState.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\DefaultVS.hlsl" />

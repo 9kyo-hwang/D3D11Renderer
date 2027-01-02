@@ -99,6 +99,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Components\ActorComponent.cpp" />
+    <ClCompile Include="Graphics\D3D11\D3D11PipelineState.cpp" />
     <ClCompile Include="Graphics\D3D11\D3D11Buffer.cpp" />
     <ClCompile Include="Graphics\D3D11\D3D11Viewport.cpp" />
     <ClCompile Include="Graphics\D3D11\D3D11Device.cpp" />
@@ -106,6 +107,7 @@
     <ClCompile Include="Core\App.cpp" />
     <ClCompile Include="Core\EngineLoop.cpp" />
     <ClCompile Include="Graphics\Renderer.cpp" />
+    <ClCompile Include="Platform\PlatformProcess.cpp" />
     <ClCompile Include="Runtime\Level.cpp" />
     <ClCompile Include="Runtime\Engine.cpp" />
     <ClCompile Include="Core\PlatformTime.cpp" />
@@ -117,6 +119,7 @@
     <ClInclude Include="Components\ActorComponent.h" />
     <ClInclude Include="Core\Core.h" />
     <ClInclude Include="Core\Noncopyable.h" />
+    <ClInclude Include="Graphics\D3D11\D3D11PipelineState.h" />
     <ClInclude Include="Graphics\D3D11\D3D11Buffer.h" />
     <ClInclude Include="Graphics\D3D11\D3D11Viewport.h" />
     <ClInclude Include="Graphics\D3D11\D3D11Device.h" />
@@ -128,6 +131,7 @@
     <ClInclude Include="Graphics\D3D11\D3D11Util.h" />
     <ClInclude Include="Graphics\Renderer.h" />
     <ClInclude Include="Graphics\VertexDeclaration.h" />
+    <ClInclude Include="Platform\PlatformProcess.h" />
     <ClInclude Include="Runtime\Level.h" />
     <ClInclude Include="Runtime\Engine.h" />
     <ClInclude Include="Platform\ApplicationMessageHandler.h" />
